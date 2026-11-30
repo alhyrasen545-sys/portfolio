@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-bs-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أحمد محمد | مطوّر ويب - Portfolio</title>
+
+<!-- خط Cairo -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+<!-- Bootstrap 5 (نسخة RTL) + أيقونات Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+<style>
+/* ================= أساسيات ومتغيرات ================= */
+:root { --brand: #6c5ce7; --brand-2: #00b8a9; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+body { font-family: 'Cairo', 'Segoe UI', Tahoma, sans-serif; }
+
+/* ================= الشريط العلوي ================= */
+.nav-blur { background: rgba(255,255,255,.85); backdrop-filter: blur(10px); transition: background .3s; }
+[data-bs-theme="dark"] .nav-blur { background: rgba(33,37,41,.85); }
+.theme-btn { width: 42px; height: 42px; display: inline-flex; align-items: center; justify-content: center; }
+
+/* ================= القسم الرئيسي ================= */
+.hero {
+  position: relative; min-height: 100vh; padding-top: 90px;
+  display: flex; align-items: center; overflow: hidden; color: #fff;
+  background: linear-gradient(135deg, #6c5ce7 0%, #8e7cf0 45%, #00b8a9 100%);
+}
+.hero::before, .hero::after {
+  content: ""; position: absolute; border-radius: 50%; background: rgba(255,255,255,.08);
+}
+.hero::before { width: 520px; height: 520px; top: -160px; left: -160px; }
+.hero::after  { width: 380px; height: 380px; bottom: -140px; right: -120px; }
+.hero .container { position: relative; z-index: 1; }
+.avatar {
+  width: 240px; height: 240px; border-radius: 50%; margin: 0 auto;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 6rem; font-weight: 800;
+  background: rgba(255,255,255,.15); border: 6px solid rgba(255,255,255,.35);
+  box-shadow: 0 20px 50px rgba(0,0,0,.2);
+}
+
+/* ================= عناوين الأقسام ================= */
+.section-title { font-weight: 800; margin-bottom: 2.5rem; position: relative; padding-bottom: .75rem; }
+.section-title::after {
+  content: ""; position: absolute; bottom: 0; right: 0;
+  width: 70px; height: 4px; border-radius: 2px;
+  background: linear-gradient(90deg, var(--brand), var(--brand-2));
+}
+
+/* ================= المهارات ================= */
+.skill-card { transition: transform .25s, box-shadow .25s; }
+.skill-card:hover { transform: translateY(-5px); box-shadow: 0 .75rem 1.5rem rgba(0,0,0,.12) !important; }
+.skill-bar { height: 8px; }
+.skill-bar .progress-bar {
+  width: 0; transition: width 1.2s ease;
+  background: linear-gradient(90deg, var(--brand), var(--brand-2));
+}
+
+/* ================= المشاريع ================= */
+.project-card { overflow: hidden; transition: transform .25s, box-shadow .25s; }
+.project-card:hover { transform: translateY(-6px); box-shadow: 0 .75rem 1.5rem rgba(0,0,0,.15) !important; }
+.project-card img { height: 200px; object-fit: cover; transition: transform .4s; background: #ddd; }
+.project-card:hover img { transform: scale(1.05); }
+
+/* ================= نموذج التواصل ================= */
+.form-control:focus { border-color: var(--brand); box-shadow: 0 0 0 .2rem rgba(108,92,231,.15); }
+
+/* ================= الفوتر ================= */
+footer { background: #1e1e2f; color: #cfcfe0; }
+footer a { color: #fff; text-decoration: none; }
+footer a:hover { color: var(--brand-2); }
+</style>
+</head>
+<body>
+
+<!-- ===================== الشريط العلوي ===================== -->
+<nav class="navbar navbar-expand-lg fixed-top shadow-sm nav-blur">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="#home">أحمد<span class="text-primary">.</span>dev</a>
+
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+  <li class="nav-item"><a class="nav-link active" href="#home">الرئيسية</a></li>
+  <li class="nav-item"><a class="nav-link" href="#education">التعليم</a></li>
+  <li class="nav-item"><a class="nav-link" href="#experience">الخبرة</a></li>
+  <li class="nav-item"><a class="nav-link" href="#skills">المهارات</a></li>
+  <li class="nav-item"><a class="nav-link" href="#projects">المشاريع</a></li>
+  <li class="nav-item"><a class="nav-link" href="#contact">التواصل</a></li>
+</ul>
+    </div>
+
+    <div class="d-flex align-items-center gap-2">
+      <button id="themeToggle" class="btn btn-outline-primary theme-btn rounded-circle" title="تبديل الوضع">
+        <i class="bi bi-moon-stars-fill"></i>
+      </button>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"
+              aria-controls="navMenu" aria-expanded="false" aria-label="فتح القائمة">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ===================== الصفحة الرئيسية ===================== -->
+<header id="home" class="hero">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-7 text-center text-lg-start">
+        <p class="mb-2 text-white-50 fs-5">مرحباً، أنا</p>
+        <h1 class="display-4 fw-bold mb-3">أحمد محمد</h1>
+        <h2 class="h4 mb-3">مطوّر ويب وطالب هندسة حاسوب</h2>
+        <p class="lead mb-4">
+          طالب شغوف بتطوير الويب، أبني مواقع وتطبيقات حديثة وسريعة ومتجاوبة،
+          وأستمتع بتحويل الأفكار إلى واجهات تفاعلية تجمع بين بساطة التصميم وقوة الأداء.
+        </p>
+        <a href="#projects" class="btn btn-light btn-lg px-4 me-2">
+          <i class="bi bi-folder2-open me-1"></i> استعرض مشاريعي
+        </a>
+        <a href="#contact" class="btn btn-outline-light btn-lg px-4">تواصل معي</a>
+      </div>
+      <div class="col-lg-5 text-center">
+        <div class="avatar">أ</div>
+      </div>
+    </div>
+  </div>
+</header>
+<!-- ========== قسم التعليم ========== -->
+<section id="education" class="py-5">
+  <div class="container py-4">
+    <h2 class="section-title">التعليم</h2>
+    <div class="row g-4" id="educationGrid"><!-- تُرندَر عبر JavaScript --></div>
+  </div>
+</section>
+
+<!-- ========== قسم الخبرة العملية ========== -->
+<section id="experience" class="py-5 bg-body-tertiary">
+  <div class="container py-4">
+    <h2 class="section-title">الخبرة العملية</h2>
+    <div class="row g-4" id="experienceGrid"><!-- تُرندَر عبر JavaScript --></div>
+  </div>
+</section>
+<!-- ===================== المهارات ===================== -->
+<section id="skills" class="py-5">
+  <div class="container py-4">
+    <h2 class="section-title">المهارات التقنية</h2>
+    <div class="row g-4" id="skillsGrid"><!-- تُرندَر عبر JavaScript --></div>
+  </div>
+</section>
+
+<!-- ===================== المشاريع ===================== -->
+<section id="projects" class="py-5 bg-body-tertiary">
+  <div class="container py-4">
+    <h2 class="section-title">المشاريع</h2>
+
+    <!-- أزرار الفلترة -->
+    <div class="d-flex flex-wrap justify-content-center gap-2 mb-4" id="projectFilters">
+      <button class="btn btn-primary filter-btn active" data-filter="all">الكل</button>
+      <button class="btn btn-outline-primary filter-btn" data-filter="web">تطوير الويب</button>
+      <button class="btn btn-outline-primary filter-btn" data-filter="mobile">تطبيقات الجوال</button>
+      <button class="btn btn-outline-primary filter-btn" data-filter="data">تحليل البيانات</button>
+      <button class="btn btn-outline-primary filter-btn" data-filter="ui">تصميم UI/UX</button>
+    </div>
+
+    <!-- شبكة المشاريع -->
+    <div class="row g-4" id="projectsGrid"><!-- تُرندَر عبر JavaScript --></div>
+  </div>
+</section>
+
+<!-- ===================== التواصل ===================== -->
+<section id="contact" class="py-5">
+  <div class="container py-4">
+    <h2 class="section-title">تواصل معي</h2>
+
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="card border-0 shadow-sm">
+          <div class="card-body p-4 p-md-5">
+
+            <div id="formSuccess" class="alert alert-success d-none">
+              <i class="bi bi-check-circle-fill me-1"></i>
+              تم إرسال رسالتك بنجاح! سأرد عليك في أقرب وقت.
+            </div>
+
+            <form id="contactForm" novalidate>
+              <div class="row g-3">
+                <div class="col-md-6">
+                  <label for="name" class="form-label">الاسم الكامل</label>
+                  <input type="text" class="form-control" id="name" placeholder="أدخل اسمك">
+                  <div class="invalid-feedback"></div>
+                </div>
+
+                <div class="col-md-6">
+                  <label for="email" class="form-label">البريد الإلكتروني</label>
+                  <input type="email" class="form-control" id="email" placeholder="example@mail.com">
+                  <div class="invalid-feedback"></div>
+                </div>
+
+                <div class="col-12">
+                  <label for="message" class="form-label">الرسالة</label>
+                  <textarea class="form-control" id="message" rows="5" placeholder="اكتب رسالتك هنا..."></textarea>
+                  <div class="form-text">10 أحرف على الأقل.</div>
+                  <div class="invalid-feedback"></div>
+                </div>
+
+                <div class="col-12">
+                  <button type="submit" class="btn btn-primary px-4">
+                    <i class="bi bi-send me-1"></i> إرسال الرسالة
+                  </button>
+                </div>
+              </div>
+            </form>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== الفوتر ===================== -->
+<footer class="py-4 text-center">
+  <div class="container">
+    <p class="mb-2">© 2025 أحمد محمد — جميع الحقوق محفوظة</p>
+    <div class="d-flex justify-content-center gap-3 fs-5">
+      <a href="#" aria-label="GitHub"><i class="bi bi-github"></i></a>
+      <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+      <a href="#" aria-label="X"><i class="bi bi-twitter-x"></i></a>
+      <a href="#" aria-label="البريد"><i class="bi bi-envelope-fill"></i></a>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== نافذة تفاصيل المشروع ===================== -->
+<div class="modal fade" id="projectModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold"></h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+      </div>
+      <div class="modal-body"><!-- يُملأ عبر JavaScript --></div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== المكتبات ===================== -->
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+$(function () {
+
+  /* =====================================================
+     1) الوضع الليلي / النهاري
+     ===================================================== */
+  const $html = $('html');
+
+  function applyTheme(theme) {
+    $html.attr('data-bs-theme', theme);
+    localStorage.setItem('portfolio-theme', theme);
+    $('#themeToggle i').attr('class', theme === 'dark' ? 'bi bi-sun-fill' : 'bi bi-moon-stars-fill');
+    $('#themeToggle').attr('title', theme === 'dark' ? 'التبديل إلى الوضع النهاري' : 'التبديل إلى الوضع الليلي');
+  }
+
+  applyTheme(localStorage.getItem('portfolio-theme') || 'light');
+
+  $('#themeToggle').on('click', function () {
+    applyTheme($html.attr('data-bs-theme') === 'dark' ? 'light' : 'dark');
+  });
+
+  /* =====================================================
+     2) بيانات المهارات + عرضها
+     ===================================================== */
+  const skills = [
+    { name: 'HTML5',             icon: 'bi-filetype-html', level: 95 },
+    { name: 'CSS3',              icon: 'bi-filetype-css',  level: 90 },
+    { name: 'Bootstrap 5',       icon: 'bi-bootstrap-fill',level: 90 },
+    { name: 'JavaScript',        icon: 'bi-filetype-js',   level: 85 },
+    { name: 'jQuery',            icon: 'bi-code-slash',    level: 80 },
+    { name: 'React',             icon: 'bi-braces',        level: 70 },
+    { name: 'Node.js',           icon: 'bi-hdd-network',   level: 65 },
+    { name: 'Python',            icon: 'bi-filetype-py',   level: 75 },
+    { name: 'MySQL',             icon: 'bi-database',      level: 70 },
+    { name: 'Git & GitHub',      icon: 'bi-git',           level: 80 },
+    { name: 'Figma',             icon: 'bi-pen',           level: 65 },
+    { name: 'Responsive Design', icon: 'bi-phone',         level: 90 }
+  ];
+
+  $('#skillsGrid').html(skills.map(s => `
+    <div class="col-6 col-md-4 col-lg-3">
+      <div class="card skill-card h-100 border-0 shadow-sm">
+        <div class="card-body text-center py-4">
+          <i class="bi ${s.icon} fs-1" style="color: var(--brand)"></i>
+          <h6 class="fw-bold mt-2 mb-3">${s.name}</h6>
+          <div class="progress skill-bar">
+            <div class="progress-bar" data-width="${s.level}"></div>
+          </div>
+          <small class="text-body-secondary d-block mt-2">${s.level}%</small>
+        </div>
+      </div>
+    </div>`).join(''));
+
+  /* =====================================================
+     3) بيانات المشاريع + عرضها
+     ===================================================== */
+  const projects = [
+    {
+      id: 1, title: 'متجر إلكتروني متكامل', category: 'web', categoryName: 'تطوير الويب',
+      img: 'https://picsum.photos/seed/webshop/640/400',
+      short: 'متجر إلكتروني لعرض المنتجات مع سلة مشتريات وفلترة حسب الفئة.',
+      desc: 'واجهة أمامية لمتجر إلكتروني متكامل تتيح للزائر تصفح المنتجات والبحث عنها وفلترتها حسب الفئة، وإضافتها إلى سلة المشتريات، مع صفحة إتمام طلب تجريبية. تم التركيز على تجربة مستخدم سلسة وتصميم متجاوب بالكامل.',
+      tech: ['HTML5', 'CSS3', 'Bootstrap 5', 'JavaScript', 'jQuery'],
+      features: ['سلة مشتريات تفاعلية', 'فلترة وبحث فوري عن المنتجات', 'تصميم متجاوب مع جميع الأجهزة', 'تحقق من بيانات إتمام الطلب'],
+      link: '#'
+    },
+    {
+      id: 2, title: 'موقع Portfolio شخصي', category: 'web', categoryName: 'تطوير الويب',
+      img: 'https://picsum.photos/seed/portfolio2025/640/400',
+      short: 'موقع شخصي لعرض المهارات والمشاريع مع وضع ليلي ونهاري.',
+      desc: 'الموقع الذي تتصفحه الآن! يعرض نبذة عني ومهاراتي ومشاريعي، مع فلترة للمشاريع، نوافذ منبثقة للتفاصيل، وضع ليلي/نهاري، ونموذج تواصل بتحقق فوري من المدخلات.',
+      tech: ['HTML5', 'CSS3', 'Bootstrap 5', 'JavaScript', 'jQuery'],
+      features: ['فلترة المشاريع حسب التخصص', 'نوافذ منبثقة لتفاصيل كل مشروع', 'تبديل الوضع الليلي/النهاري مع حفظ الاختيار', 'تحقق فوري من بيانات نموذج التواصل'],
+      link: '#'
+    },
+    {
+      id: 3, title: 'تطبيق الطقس', category: 'mobile', categoryName: 'تطبيقات الجوال',
+      img: 'https://picsum.photos/seed/weather-app/640/400',
+      short: 'تطبيق جوال يعرض حالة الطقس الحالية والتوقعات لعدة أيام.',
+      desc: 'تطبيق جوال يعتمد على واجهة برمجة تطبيقات الطقس لعرض درجة الحرارة والرطوبة وسرعة الرياح وتوقعات الأيام القادمة، مع إمكانية البحث عن أي مدينة وحفظ المدن المفضلة.',
+      tech: ['React Native', 'JavaScript', 'OpenWeather API'],
+      features: ['بحث عن المدن وعرض طقسها', 'توقعات لخمسة أيام', 'واجهة متجاوبة مع الوضع الليلي', 'تخزين المدن المفضلة'],
+      link: '#'
+    },
+    {
+      id: 4, title: 'تطبيق إدارة المهام', category: 'mobile', categoryName: 'تطبيقات الجوال',
+      img: 'https://picsum.photos/seed/tasks-app/640/400',
+      short: 'تطبيق لتنظيم المهام اليومية مع تذكيرات وتصنيفات.',
+      desc: 'تطبيق لإدارة المهام اليومية يتيح إضافة المهام وتعديلها وحذفها، وتصنيفها ضمن قوائم، مع تحديد مواعيد وتذكيرات. البيانات تُزامَن بين الأجهزة عبر Firebase.',
+      tech: ['React Native', 'Firebase', 'JavaScript'],
+      features: ['إضافة وتعديل وحذف المهام', 'تصنيف المهام في قوائم', 'تذكيرات بمواعيد الإنجاز', 'مزامنة سحابية عبر Firebase'],
+      link: '#'
+    },
+    {
+      id: 5, title: 'لوحة تحكم لتحليل البيانات', category: 'data', categoryName: 'تحليل البيانات',
+      img: 'https://picsum.photos/seed/dashboard-data/640/400',
+      short: 'لوحة تفاعلية لعرض مؤشرات ورسوم بيانية لبيانات المبيعات.',
+      desc: 'لوحة تحكم تعرض مؤشرات أداء رئيسية ورسوم بيانية تفاعلية لبيانات مبيعات تجريبية، مع إمكانية التصفية حسب الفترة الزمنية والمنطقة، وتم إعداد البيانات ومعالجتها باستخدام Python وPandas.',
+      tech: ['Python', 'Pandas', 'Chart.js', 'HTML5', 'CSS3'],
+      features: ['مؤشرات أداء رئيسية (KPIs)', 'رسوم بيانية تفاعلية', 'تصفية حسب الفترة الزمنية', 'تصميم متجاوب للعرض على الشاشات المختلفة'],
+      link: '#'
+    },
+    {
+      id: 6, title: 'تصميم واجهة تطبيق مطعم', category: 'ui', categoryName: 'تصميم UI/UX',
+      img: 'https://picsum.photos/seed/restaurant-ui/640/400',
+      short: 'نموذج تصميم واجهة تطبيق طلب طعام مع تجربة مستخدم مدروسة.',
+      desc: 'تصميم كامل لواجهة تطبيق طلب طعام يشمل شاشات الاستكشاف والقائمة وتفاصيل الطبق وسلة الطلب، مع بناء نظام ألوان وخطوط موحد ونموذج تفاعلي (Prototype) في Figma.',
+      tech: ['Figma', 'UI Design', 'UX Research', 'Prototyping'],
+      features: ['نظام تصميم موحد (ألوان وخطوط)', 'نموذج تفاعلي قابل للتجربة', 'مراعاة سهولة الاستخدام وإمكانية الوصول', 'تصميم متجاوب لجميع المقاسات'],
+      link: '#'
+    }
+  ];
+
+  $('#projectsGrid').html(projects.map(p => `
+    <div class="col-md-6 col-lg-4 project-item" data-category="${p.category}">
+      <div class="card project-card h-100 border-0 shadow-sm">
+        <div class="position-relative overflow-hidden">
+          <img src="${p.img}" class="card-img-top" alt="${p.title}" loading="lazy">
+          <span class="badge text-bg-primary position-absolute top-0 start-0 m-3">${p.categoryName}</span>
+        </div>
+        <div class="card-body d-flex flex-column">
+          <h5 class="card-title fw-bold">${p.title}</h5>
+          <p class="card-text text-body-secondary small flex-grow-1">${p.short}</p>
+          <button class="btn btn-outline-primary btn-sm mt-2 project-details-btn" data-id="${p.id}">
+            <i class="bi bi-eye me-1"></i> عرض التفاصيل
+          </button>
+        </div>
+      </div>
+    </div>`).join(''));
+
+  /* =====================================================
+     4) فلترة المشاريع
+     ===================================================== */
+  $('#projectFilters').on('click', '.filter-btn', function () {
+    const filter = $(this).data('filter');
+
+    $('#projectFilters .filter-btn')
+      .removeClass('active btn-primary')
+      .addClass('btn-outline-primary');
+    $(this).addClass('active btn-primary').removeClass('btn-outline-primary');
+
+    $('.project-item').each(function () {
+      const show = filter === 'all' || $(this).data('category') === filter;
+      if (show) {
+        $(this).stop(true, true).fadeIn(250);
+      } else {
+        $(this).stop(true, true).fadeOut(250);
+      }
+    });
+  });
+
+  /* =====================================================
+     5) النافذة المنبثقة لتفاصيل المشروع
+     ===================================================== */
+  $(document).on('click', '.project-details-btn', function () {
+    const project = projects.find(p => p.id === Number($(this).data('id')));
+    if (!project) return;
+
+    $('#projectModal .modal-title').text(project.title);
+    $('#projectModal .modal-body').html(`
+      <img src="${project.img}" class="img-fluid rounded mb-4" alt="${project.title}">
+      <span class="badge text-bg-primary mb-3">${project.categoryName}</span>
+      <p class="mb-4">${project.desc}</p>
+
+      <h6 class="fw-bold">التقنيات المستخدمة</h6>
+      <div class="d-flex flex-wrap gap-2 mb-4">
+        ${project.tech.map(t => `<span class="badge text-bg-secondary">${t}</span>`).join('')}
+      </div>
+
+      <h6 class="fw-bold">أبرز المميزات</h6>
+      <ul class="mb-4">
+        ${project.features.map(f => `<li>${f}</li>`).join('')}
+      </ul>
+
+      <a href="${project.link}" target="_blank" rel="noopener" class="btn btn-primary w-100">
+        <i class="bi bi-box-arrow-up-left me-1"></i> زيارة المشروع
+      </a>
+    `);
+
+    bootstrap.Modal.getOrCreateInstance(document.getElementById('projectModal')).show();
+  });
+
+  /* =====================================================
+     6) تأثيرات التمرير: أنيميشن المهارات + تفعيل رابط القائمة
+     ===================================================== */
+  let skillsAnimated = false;
+
+  function onScroll() {
+    const scrollPos = $(window).scrollTop();
+
+    // تحريك أشرطة المهارات مرة واحدة عند ظهور القسم
+    if (!skillsAnimated) {
+      if (scrollPos + $(window).height() * 0.85 > $('#skills').offset().top) {
+        skillsAnimated = true;
+        $('.skill-bar .progress-bar').each(function () {
+          $(this).css('width', $(this).data('width') + '%');
+        });
+      }
+    }
+
+    // تفعيل رابط القائمة حسب القسم الظاهر
+    $('header[id], section[id]').each(function () {
+      const top = $(this).offset().top - 120;
+      const bottom = top + $(this).outerHeight();
+      if (scrollPos >= top && scrollPos < bottom) {
+        $('.navbar .nav-link').removeClass('active');
+        $('.navbar .nav-link[href="#' + this.id + '"]').addClass('active');
+      }
+    });
+  }
+
+  $(window).on('scroll resize', onScroll);
+  onScroll();
+
+  // إغلاق قائمة الجوال بعد النقر على رابط
+  $('.navbar .nav-link').on('click', function () {
+    const navMenu = document.getElementById('navMenu');
+    if (navMenu.classList.contains('show')) {
+      bootstrap.Collapse.getOrCreateInstance(navMenu).hide();
+    }
+  });
+
+  /* =====================================================
+     7) التحقق الفوري من نموذج التواصل
+     ===================================================== */
+  function setFieldState($field, isValid, message) {
+    $field.toggleClass('is-valid', isValid).toggleClass('is-invalid', !isValid);
+    $field.siblings('.invalid-feedback').text(message);
+  }
+
+  const validators = {
+    name() {
+      const value = $('#name').val().trim();
+      let message = '';
+      if (!value) message = 'الرجاء إدخال الاسم.';
+      else if (value.length < 3) message = 'الاسم يجب أن يكون 3 أحرف على الأقل.';
+      else if (!/^[\u0600-\u06FFa-zA-Z\s]+$/.test(value)) message = 'الاسم يجب أن يحتوي على حروف فقط (بدون أرقام أو رموز).';
+      setFieldState($('#name'), !message, message);
+      return !message;
+    },
+    email() {
+      const value = $('#email').val().trim();
+      let message = '';
+      if (!value) message = 'الرجاء إدخال البريد الإلكتروني.';
+      else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) message = 'صيغة البريد الإلكتروني غير صحيحة (مثال: name@example.com).';
+      setFieldState($('#email'), !message, message);
+      return !message;
+    },
+    message() {
+      const value = $('#message').val().trim();
+      let message = '';
+      if (!value) message = 'الرجاء كتابة الرسالة.';
+      else if (value.length < 10) message = 'الرسالة يجب أن تكون 10 أحرف على الأقل.';
+      setFieldState($('#message'), !message, message);
+      return !message;
+    }
+  };
+
+  // تحقق فوري أثناء الكتابة
+  $('#name').on('input blur', validators.name);
+  $('#email').on('input blur', validators.email);
+  $('#message').on('input blur', validators.message);
+
+  // عند إرسال النموذج
+  $('#contactForm').on('submit', function (e) {
+    e.preventDefault();
+
+    const okName = validators.name();
+    const okEmail = validators.email();
+    const okMessage = validators.message();
+    const $alert = $('#formSuccess');
+
+    if (okName && okEmail && okMessage) {
+      // هنا يتم إرسال البيانات فعلياً (AJAX) — نعرض رسالة نجاح تجريبية
+      $alert.removeClass('d-none').hide().fadeIn(300);
+      clearTimeout(window.__successTimer);
+      window.__successTimer = setTimeout(() => $alert.fadeOut(500), 6000);
+
+      this.reset();
+      $('#contactForm .form-control').removeClass('is-valid is-invalid');
+    } else {
+      $alert.addClass('d-none');
+      $('#contactForm .is-invalid').first().trigger('focus');
+    }
+  });
+
+});
+</script>
+</body>
+</html>
